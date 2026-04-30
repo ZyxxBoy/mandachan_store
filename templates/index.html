@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandachan — Aesthetic Keychains</title>
+  <meta name="description" content="Mandachan creates unique, handmade aesthetic keychains crafted from resin, dried flowers, and love.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">mandachan</a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#collection" class="nav-link">Collection</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#footer" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <img src="{{ url_for('static', filename='images/hero-bg.png') }}" alt="" class="hero-bg-img">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content reveal">
+      <p class="hero-tagline">✦ handcrafted with love ✦</p>
+      <h1 class="hero-title">MANDACHAN</h1>
+      <p class="hero-subtitle">Unique &amp; aesthetic keychains for your daily style ✨</p>
+      <a href="#collection" class="btn-primary" id="cta-explore">Explore Collection</a>
+    </div>
+    <div class="hero-scroll-indicator"><span>scroll</span><div class="scroll-line"></div></div>
+  </section>
+
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span>✦ Handmade with love ✦ Resin art ✦ Dried flowers ✦ Unique designs ✦ Aesthetic vibes ✦ Limited edition ✦ Handmade with love ✦ Resin art ✦ Dried flowers ✦ Unique designs ✦ Aesthetic vibes ✦ Limited edition ✦</span>
+    </div>
+  </div>
+
+  <section id="collection" class="collection">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Our Collection</p>
+        <h2 class="section-title">Curated Charms</h2>
+        <p class="section-desc">Each piece is handcrafted with care — no two are exactly alike.</p>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <div class="loading-spinner" id="products-loader">Loading...</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <img src="{{ url_for('static', filename='images/about-workspace.png') }}" alt="Mandachan handcraft workspace" class="about-image" loading="lazy">
+        </div>
+        <div class="about-text reveal">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">Crafted by Hand,<br>Worn by Heart</h2>
+          <p class="about-desc">Mandachan was born from a simple love — the joy of turning resin, dried flowers, and imagination into tiny works of art. Every keychain begins as a sketch on paper and ends as a one-of-a-kind charm that travels with you through your day.</p>
+          <p class="about-desc">We believe accessories aren't just things you carry — they're reflections of who you are. That's why each piece is poured, cured, and finished by hand in our small studio.</p>
+          <div class="about-stats">
+            <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Happy Customers</span></div>
+            <div class="stat"><span class="stat-number">120+</span><span class="stat-label">Unique Designs</span></div>
+            <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Handmade</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Kind Words</p>
+        <h2 class="section-title">What People Say</h2>
+      </div>
+      <div class="testimonial-grid" id="testimonial-grid">
+        <div class="loading-spinner" id="testimonials-loader">Loading...</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter-inner reveal">
+        <h2 class="newsletter-title">Stay in the Loop</h2>
+        <p class="newsletter-desc">Be the first to know about new drops, limited editions, and exclusive offers.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="your@email.com" class="newsletter-input" id="newsletter-email" required>
+          <button type="submit" class="btn-primary" id="newsletter-submit">Subscribe</button>
+        </form>
+        <p class="newsletter-msg" id="newsletter-msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Send Us a Message</h2>
+      </div>
+      <form class="contact-form reveal" id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-name">Name</label>
+            <input type="text" id="contact-name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" rows="5" placeholder="Tell us what's on your mind..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" id="contact-submit">Send Message</button>
+        <p class="contact-msg" id="contact-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">mandachan</a>
+          <p class="footer-tagline">Tiny art, big personality. ✨</p>
+        </div>
+        <div class="footer-links"><h4>Shop</h4><ul><li><a href="#collection">All Keychains</a></li><li><a href="#collection">Best Sellers</a></li><li><a href="#collection">New Arrivals</a></li></ul></div>
+        <div class="footer-links"><h4>Info</h4><ul><li><a href="#about">Our Story</a></li><li><a href="#">Shipping</a></li><li><a href="#">FAQ</a></li></ul></div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram" id="social-ig"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-link" aria-label="TikTok" id="social-tt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+            <a href="#" class="social-link" aria-label="Pinterest" id="social-pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12a4 4 0 0 1 8 0c0 4-3 6-3 6"/><path d="M12 12l-2 8"/></svg></a>
+          </div>
+          <p class="footer-email">hello@mandachan.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Mandachan. All rights reserved. Made with 🤍</p></div>
+    </div>
+  </footer>
+
+  <!-- Static base URL for JS -->
+  <script>window.STATIC_URL = "{{ url_for('static', filename='') }}";</script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
